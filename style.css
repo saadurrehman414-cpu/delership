@@ -1,0 +1,292 @@
+/* ===============================
+   GLOBAL RESET & VARIABLES
+   =============================== */
+:root{
+  --primary:#f5c542;
+  --dark:#0e0e0e;
+  --dark-2:#111;
+  --light:#ffffff;
+  --gray:#cccccc;
+  --radius:16px;
+  --transition:0.35s ease;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins','Segoe UI',sans-serif;
+  background:linear-gradient(180deg,#0b0b0b,#121212);
+  color:var(--light);
+  line-height:1.6;
+}
+
+/* ===============================
+   HEADER / NAVBAR
+   =============================== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 60px;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(8px);
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+header h1{
+  font-size:1.6rem;
+  letter-spacing:3px;
+  color:var(--primary);
+}
+
+nav{
+  display:flex;
+  align-items:center;
+}
+
+nav a{
+  margin:0 18px;
+  color:var(--light);
+  text-decoration:none;
+  font-weight:500;
+  position:relative;
+  transition:var(--transition);
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0%;
+  height:2px;
+  background:var(--primary);
+  transition:var(--transition);
+}
+
+nav a:hover{
+  color:var(--primary);
+}
+nav a:hover::after{
+  width:100%;
+}
+
+/* ===============================
+   HERO SECTION
+   =============================== */
+.hero{
+  height:92vh;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,0.65),rgba(0,0,0,0.85)),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70") center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-box{
+  text-align:center;
+  padding:60px;
+  border-radius:var(--radius);
+  background:rgba(0,0,0,0.65);
+  animation:heroFade 1.6s ease;
+}
+
+.hero-box h2{
+  font-size:3.2rem;
+  margin-bottom:15px;
+  letter-spacing:1px;
+}
+
+.hero-box p{
+  font-size:1.1rem;
+  color:var(--gray);
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 36px;
+  border-radius:40px;
+  background:var(--primary);
+  color:#000;
+  text-decoration:none;
+  font-weight:600;
+  letter-spacing:.5px;
+  transition:var(--transition);
+}
+
+.btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 15px 35px rgba(245,197,66,0.4);
+}
+
+/* ===============================
+   PAGE TITLES
+   =============================== */
+.page-title{
+  text-align:center;
+  font-size:2.6rem;
+  margin:60px 0 20px;
+  position:relative;
+}
+
+.page-title::after{
+  content:'';
+  width:80px;
+  height:3px;
+  background:var(--primary);
+  display:block;
+  margin:15px auto 0;
+}
+
+/* ===============================
+   GRID & CARDS
+   =============================== */
+.grid{
+  padding:40px 60px 80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.card{
+  background:var(--dark-2);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:var(--transition);
+  position:relative;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+  opacity:0;
+  transition:var(--transition);
+}
+
+.card:hover::before{
+  opacity:1;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 20px 50px rgba(0,0,0,.7);
+}
+
+.card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+.card-content h3{
+  font-size:1.2rem;
+  margin-bottom:8px;
+}
+
+.card-content p{
+  font-size:.9rem;
+  color:var(--gray);
+}
+
+/* ===============================
+   FORMS (CONTACT & BOOKING)
+   =============================== */
+.form{
+  max-width:520px;
+  margin:60px auto;
+  padding:35px;
+  background:var(--dark-2);
+  border-radius:var(--radius);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  animation:fadeUp 1.2s;
+}
+
+.form input,
+.form textarea{
+  padding:14px;
+  border-radius:10px;
+  border:none;
+  font-size:.95rem;
+}
+
+.form textarea{
+  min-height:100px;
+  resize:none;
+}
+
+.form button{
+  border:none;
+  cursor:pointer;
+}
+
+/* ===============================
+   FOOTER
+   =============================== */
+footer{
+  text-align:center;
+  padding:35px;
+  background:#000;
+  color:var(--gray);
+  font-size:.9rem;
+}
+
+/* ===============================
+   ANIMATIONS
+   =============================== */
+@keyframes heroFade{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+   =============================== */
+@media(max-width:1024px){
+  header{padding:18px 30px}
+  .grid{padding:30px}
+}
+
+@media(max-width:768px){
+  header{
+    flex-direction:column;
+    gap:15px;
+  }
+  .hero-box h2{font-size:2.2rem}
+  nav a{margin:0 10px}
+}
+
+@media(max-width:480px){
+  .hero-box{padding:30px}
+  .hero-box h2{font-size:1.8rem}
+  .page-title{font-size:2rem}
+}
